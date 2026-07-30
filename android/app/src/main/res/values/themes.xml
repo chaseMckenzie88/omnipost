@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Pure-Compose app: this theme only has to carry the app through window
+      creation before setContent takes over, so it inherits from the platform
+      theme rather than pulling in the AppCompat/Material View libraries.
+    -->
+    <style name="Theme.Omnipost" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

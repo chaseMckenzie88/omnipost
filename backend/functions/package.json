@@ -1,0 +1,25 @@
+{
+  "name": "omnipost-functions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Omnipost backend — scheduled multi-platform video publishing",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore,storage",
+    "deploy": "npm run build && firebase deploy --only functions",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google-cloud/tasks": "^5.5.0",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

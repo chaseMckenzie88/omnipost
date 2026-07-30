@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      // Tier is set by the subscription webhook, not the client — otherwise any
+      // user could grant themselves the paid tier by writing their own doc.
+      allow update: if isOwner(uid)
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['timezone']);
+      allow create, delete: if false;
+
+      // Connected accounts are readable so the app can render the account
+      // picker, but only the OAuth callback (admin SDK) may write them.
+      match /accounts/{accountId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+
+      // Credentials. No client may read this, ever. The Admin SDK bypasses
+      // rules, so the backend is unaffected by this denial.
+      match /accountSecrets/{accountId} {
+        allow read, write: if false;
+      }
+
+      // Posts are read directly by the queue and dashboard views. All mutation
+      // goes through the schedulePost / cancelPost callables so that the Cloud
+      // Task and the document can never disagree about what is scheduled.
+      match /posts/{postId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

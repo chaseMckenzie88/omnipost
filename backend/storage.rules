@@ -1,0 +1,24 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Each user's uploads live under their own uid prefix. schedulePost also
+    // verifies this prefix server-side, so a post can never reference another
+    // user's video even if these rules were relaxed.
+    match /users/{uid}/videos/{videoId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow write: if request.auth != null
+                   && request.auth.uid == uid
+                   && request.resource.size < 4 * 1024 * 1024 * 1024
+                   && request.resource.contentType.matches('video/.*');
+
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

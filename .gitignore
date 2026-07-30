@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# build output
+lib/
+dist/
+build/
+
+# android
+.gradle/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+captures/
+.cxx/
+
+# firebase
+.firebase/
+firebase-debug.log*
+*-debug.log
+
+# secrets / credentials
+.env
+.env.*
+!.env.example
+google-services.json
+*serviceAccount*.json
+
+# editor / os
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
